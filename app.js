@@ -10,7 +10,8 @@ const palettes = [
   ['플럼 그레인', '#301733', '#b97775', '#dfdfaa'],
   ['스틸 그레인', '#afc4d2', '#4a6475', '#deebf1'],
   ['잉크 하프톤', '#cfdfde', '#9dbdc8', '#253e62'],
-  ['라일락 코랄', '#8c7ae6', '#e67a7a', '#fff2da']
+  ['라일락 코랄', '#8c7ae6', '#e67a7a', '#fff2da'],
+  ['피치 크림', '#f9d29f', '#f8ba92', '#eff0dd']
 ];
 // 굴림: 기기에 Microsoft 굴림이 있거나 파일을 불러왔으면 그것을, 없으면 내장 백묵 굴림을 쓴다.
 const fonts = {
@@ -667,7 +668,13 @@ function background(w, h) {
       ctx.fillRect(-1, -1, 2, 2);
       ctx.restore();
     };
-    if (state.preset < 2) {
+    if (state.preset === 6) {
+      mist(.36, .14, .46, .26, p[1]);
+      mist(.02, 1.0, .62, .3, p[1]);
+      mist(.4, .56, .36, .2, p[2]);
+      mist(.62, .72, .4, .22, p[2]);
+      mist(.9, .9, .42, .26, p[2]);
+    } else if (state.preset < 2) {
       mist(.5, .5, .83, .46, p[1]);
       mist(.51, .53, .65, .36, p[2])
     } else if (state.preset === 5) {
@@ -687,7 +694,7 @@ function background(w, h) {
     }
     ctx.restore();
     if (state.bg === 'half') {
-      ctx.fillStyle = p[2];
+      ctx.fillStyle = state.preset === 6 ? p[1] : p[2];
       ctx.globalAlpha = .43;
       for (let y = 0; y < h; y += 8) {
         ctx.beginPath();
@@ -703,7 +710,7 @@ function background(w, h) {
       }
       ctx.globalAlpha = 1;
     } else {
-      ctx.globalAlpha = [.10, .065, .24, .35, .12, .24][state.preset];
+      ctx.globalAlpha = [.10, .065, .24, .35, .12, .24, .11][state.preset];
       ctx.fillStyle = grain;
       ctx.fillRect(0, 0, w, h);
       ctx.globalAlpha = 1
